@@ -1,0 +1,66 @@
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 300px;
+  padding: 20px;
+  background: #1e293b;
+  box-shadow: 2px 0 10px rgb(0 0 0 / 30%);
+}
+
+.controls h2 {
+  margin: 0;
+  color: #e2e8f0;
+}
+
+.controls input {
+  padding: 10px;
+  font-size: 14px;
+  color: #e2e8f0;
+  background: #0f172a;
+  border: none;
+  border-radius: 6px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.controls input:focus {
+  background: #020617;
+  box-shadow: 0 0 0 1px #3b82f6;
+}
+
+.controls button {
+  padding: 12px;
+  margin-top: 10px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  background: #3b82f6;
+  border: none;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+.controls button:hover {
+  background: #2563eb;
+}
+
+.controls button:active {
+  transform: scale(0.98);
+}
+
+.trajectory {
+  position: relative;
+  flex: 1;
+}
+
+.trajectory canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}

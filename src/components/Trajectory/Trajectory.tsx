@@ -16,12 +16,18 @@ export const Trajectory = (params: TrajectoryParams) => {
     const fullPoints = useMemo(() => {
         const pts: [number, number, number][] = [];
 
+        const angleRad = (params.angle * Math.PI) / 180;
+
         for (let t = 0; t <= 10; t += 0.1) {
-            const x = params.x0 + params.v0 * Math.cos(params.angle) * t;
+            const x = params.x0 + params.v0 * Math.cos(angleRad) * t;
             const y =
                 params.y0 +
-                params.v0 * Math.sin(params.angle) * t -
+                params.v0 * Math.sin(angleRad) * t -
                 0.5 * params.a * t * t;
+
+            console.log(
+                `t: ${t.toFixed(1)}, x: ${x.toFixed(2)}, y: ${y.toFixed(2)}`,
+            );
 
             if (y < 0) break;
 

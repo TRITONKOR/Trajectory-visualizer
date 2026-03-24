@@ -3,6 +3,7 @@ import { Canvas } from "@react-three/fiber";
 import { useState } from "react";
 import { Trajectory, type TrajectoryParams } from "../Trajectory/Trajectory";
 
+import { AxisNumbers } from "../utils/AxisNumbers";
 import "./trajectoryForm.css";
 
 export const TrajectoryForm = () => {
@@ -69,7 +70,7 @@ export const TrajectoryForm = () => {
                 <button onClick={() => setParams(null)}>Save</button>
             </div>
             <div className="trajectory">
-                <Canvas camera={{ position: [40, 1, 40], fov: 60 }}>
+                <Canvas camera={{ position: [40, 40, 40], fov: 60 }}>
                     <ambientLight />
                     <pointLight position={[10, 10, 10]} />
 
@@ -77,6 +78,7 @@ export const TrajectoryForm = () => {
 
                     <axesHelper args={[50]} />
                     <gridHelper args={[100, 100, `red`, `gray`]} />
+                    <AxisNumbers />
 
                     <OrbitControls />
                 </Canvas>

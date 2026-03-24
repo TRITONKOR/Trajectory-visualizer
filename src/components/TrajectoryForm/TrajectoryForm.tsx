@@ -3,7 +3,10 @@ import { Canvas } from "@react-three/fiber";
 import { useState } from "react";
 import { Trajectory, type TrajectoryParams } from "../Trajectory/Trajectory";
 
+import type { Point, SavedTrajectory } from "../../types/Trajectory";
+import { TrajectoryCords } from "../TrajectoryCords/TrajectoryCords";
 import { AxisNumbers } from "../utils/AxisNumbers";
+import { TrajectoryStatic } from "../utils/TrajectoryStatic";
 import "./trajectoryForm.css";
 
 export const TrajectoryForm = () => {
@@ -14,6 +17,9 @@ export const TrajectoryForm = () => {
         angle: 0,
         a: 0,
     });
+
+    const [trajectories, setTrajectories] = useState<SavedTrajectory[]>([]);
+    const [currentPoints, setCurrentPoints] = useState<Point[]>([]);
 
     const [params, setParams] = useState<TrajectoryParams | null>(null);
     const [runId, setRunId] = useState(0);
@@ -30,6 +36,24 @@ export const TrajectoryForm = () => {
         setParams({ ...form });
         setRunId((prev) => prev + 1);
     };
+
+    const handleSave = () => {
+        if (!params || currentPoints.length === 0) return;
+
+        setTrajectories((prev) => [
+            ...prev,
+            {
+                id: Date.now(),
+                params,
+                points: currentPoints,
+            },
+        ]);
+    };
+
+    const handleDelete = (id: number) => {
+        setTrajectories((prev) => prev.filter((t) => t.id !== id));
+    };
+
     return (
         <div className="container">
             <div className="controls">
@@ -67,14 +91,38 @@ export const TrajectoryForm = () => {
                 />
 
                 <button onClick={handleVisualize}>Visualize</button>
-                <button onClick={() => setParams(null)}>Save</button>
+                <button onClick={handleSave}>Save</button>
+
+                <div className="saved-list">
+                    {trajectories.map((t) => (
+                        <div key={t.id}>
+                            <span>
+                                x: {t.params.x0} y: {t.params.y0} v0:{" "}
+                                {t.params.v0}, angle: {t.params.angle}
+                            </span>
+                            <button onClick={() => handleDelete(t.id)}>
+                                X
+                            </button>
+                        </div>
+                    ))}
+                </div>
             </div>
             <div className="trajectory">
                 <Canvas camera={{ position: [40, 40, 40], fov: 60 }}>
                     <ambientLight />
                     <pointLight position={[10, 10, 10]} />
 
-                    {params && <Trajectory key={runId} {...params} />}
+                    {params && (
+                        <Trajectory
+                            key={runId}
+                            {...params}
+                            onPointsUpdate={setCurrentPoints}
+                        />
+                    )}
+
+                    {trajectories.map((t) => (
+                        <TrajectoryStatic key={t.id} points={t.points} />
+                    ))}
 
                     <axesHelper args={[50]} />
                     <gridHelper args={[100, 100, `red`, `gray`]} />
@@ -82,6 +130,9 @@ export const TrajectoryForm = () => {
 
                     <OrbitControls />
                 </Canvas>
+                <div className="trajectory-cords">
+                    <TrajectoryCords pts={currentPoints} />
+                </div>
             </div>
         </div>
     );

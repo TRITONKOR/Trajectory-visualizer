@@ -1,6 +1,7 @@
 import { Line } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useMemo, useState } from "react";
+import type { Point } from "../../types/Trajectory";
 
 export interface TrajectoryParams {
     x0: number;
@@ -10,15 +11,19 @@ export interface TrajectoryParams {
     a: number;
 }
 
-export const Trajectory = (params: TrajectoryParams) => {
+export interface TrajectoryProps extends TrajectoryParams {
+    onPointsUpdate: (pts: Point[]) => void;
+}
+
+export const Trajectory = ({ onPointsUpdate, ...params }: TrajectoryProps) => {
     const [visibleCount, setVisibleCount] = useState(2);
 
     const fullPoints = useMemo(() => {
-        const pts: [number, number, number][] = [];
+        const pts: Point[] = [];
 
         const angleRad = (params.angle * Math.PI) / 180;
 
-        for (let t = 0; t <= 10; t += 0.1) {
+        for (let t = 0; t <= 20; t += 0.1) {
             const x = params.x0 + params.v0 * Math.cos(angleRad) * t;
             const y =
                 params.y0 +
@@ -29,9 +34,8 @@ export const Trajectory = (params: TrajectoryParams) => {
                 `t: ${t.toFixed(1)}, x: ${x.toFixed(2)}, y: ${y.toFixed(2)}`,
             );
 
+            pts.push({ x, y, t });
             if (y < 0) break;
-
-            pts.push([x, y, 0]);
         }
 
         return pts;
@@ -44,11 +48,19 @@ export const Trajectory = (params: TrajectoryParams) => {
         });
     });
 
+    useMemo(() => {
+        onPointsUpdate(fullPoints);
+    }, [fullPoints, onPointsUpdate]);
+
     const visiblePoints = fullPoints.slice(0, visibleCount);
+
+    const visibleLinePoints = visiblePoints.map(
+        (p) => [p.x, p.y, 0] as [number, number, number],
+    );
 
     return (
         <>
-            <Line points={visiblePoints} color="blue" lineWidth={3} />
+            <Line points={visibleLinePoints} color="blue" lineWidth={3} />
         </>
     );
 };

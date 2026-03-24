@@ -57,10 +57,105 @@
 .trajectory {
   position: relative;
   flex: 1;
+  overflow: hidden;
 }
 
 .trajectory canvas {
   display: block;
   width: 100% !important;
   height: 100% !important;
+}
+
+.trajectory-cords {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 260px;
+  max-height: 90%;
+  padding: 12px;
+  overflow-y: auto;
+  font-size: 12px;
+  color: #e2e8f0;
+  background: rgb(15 23 42 / 55%);
+  backdrop-filter: blur(6px);
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgb(0 0 0 / 50%);
+}
+
+.trajectory-cords div {
+  padding: 4px 6px;
+  font-family: monospace;
+  border-bottom: 1px solid rgb(255 255 255 / 5%);
+}
+
+.trajectory-cords div:hover {
+  background: rgb(59 130 246 / 20%);
+}
+
+.trajectory-cords::-webkit-scrollbar {
+  width: 6px;
+}
+
+.trajectory-cords::-webkit-scrollbar-thumb {
+  background: rgb(100 116 139 / 60%);
+  border-radius: 4px;
+}
+
+.saved-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  margin-top: 20px;
+  border-top: 1px solid rgb(255 255 255 / 10%);
+}
+
+.saved-list div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: #e2e8f0;
+  background: #0f172a;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+.saved-list div:hover {
+  background: #1e293b;
+}
+
+.saved-list button {
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #f87171;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid rgb(248 113 113 / 40%);
+  border-radius: 4px;
+  transition: 0.2s;
+}
+
+
+.saved-list span {
+  font-family: monospace;
+  opacity: 0.9;
+}
+
+
+.saved-list button:hover {
+  background: rgb(248 113 113 / 15%);
+  border-color: #f87171;
+}
+
+
+.saved-list:empty::after {
+  padding: 10px 0;
+  font-size: 14px;
+  color: #ffffff;
+  text-align: center;
+  content: "No saved trajectories";
+  opacity: 0.5;
 }

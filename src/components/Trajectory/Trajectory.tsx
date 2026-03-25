@@ -24,15 +24,14 @@ export const Trajectory = ({ onPointsUpdate, ...params }: TrajectoryProps) => {
         const angleRad = (params.angle * Math.PI) / 180;
 
         for (let t = 0; t <= 20; t += 0.1) {
-            const x = params.x0 + params.v0 * Math.cos(angleRad) * t;
+            const x =
+                params.x0 +
+                params.v0 * Math.cos(angleRad) * t +
+                0.5 * params.a * t * t;
             const y =
                 params.y0 +
                 params.v0 * Math.sin(angleRad) * t -
-                0.5 * params.a * t * t;
-
-            console.log(
-                `t: ${t.toFixed(1)}, x: ${x.toFixed(2)}, y: ${y.toFixed(2)}`,
-            );
+                0.5 * 9.8 * t * t;
 
             pts.push({ x, y, t });
             if (y < 0) break;

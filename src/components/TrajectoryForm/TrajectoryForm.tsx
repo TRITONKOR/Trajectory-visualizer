@@ -124,8 +124,8 @@ export const TrajectoryForm = () => {
                         <TrajectoryStatic key={t.id} points={t.points} />
                     ))}
 
-                    <axesHelper args={[50]} />
-                    <gridHelper args={[100, 100, `red`, `gray`]} />
+                    <axesHelper args={[100]} />
+                    <gridHelper args={[200, 200, `red`, `gray`]} />
                     <AxisNumbers />
 
                     <OrbitControls />

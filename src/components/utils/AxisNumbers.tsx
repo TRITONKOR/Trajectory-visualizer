@@ -3,7 +3,7 @@ import { Html } from "@react-three/drei";
 export const AxisNumbers = () => {
     const ticks = [];
 
-    for (let i = -50; i <= 50; i += 2) {
+    for (let i = -100; i <= 100; i += 2) {
         ticks.push(
             <Html key={i} position={[i, 0, 0]}>
                 <div style={{ color: "white", fontSize: "12px" }}>{i}</div>

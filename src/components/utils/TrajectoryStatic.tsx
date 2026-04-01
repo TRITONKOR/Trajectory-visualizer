@@ -5,7 +5,7 @@ export const TrajectoryStatic = ({ points }: { points: Point[] }) => {
     const linePoints = points.map((p): [number, number, number] => [
         p.x,
         p.y,
-        0,
+        p.z,
     ]);
 
     return <Line points={linePoints} color="gray" lineWidth={2} />;

@@ -10,6 +10,12 @@ export const AxisNumbers = () => {
             </Html>,
         );
 
+        ticks.push(
+            <Html key={i} position={[0, 0, i]}>
+                <div style={{ color: "white", fontSize: "12px" }}>{i}</div>
+            </Html>,
+        );
+
         if (i <= 0) continue;
 
         ticks.push(

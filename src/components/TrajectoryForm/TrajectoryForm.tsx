@@ -13,9 +13,12 @@ export const TrajectoryForm = () => {
     const [form, setForm] = useState<TrajectoryParams>({
         x0: 0,
         y0: 0,
+        z0: 0,
+        m: 1,
+        k: 0.1,
         v0: 0,
-        angle: 0,
-        a: 0,
+        theta: 0,
+        phi: 0,
     });
 
     const [trajectories, setTrajectories] = useState<SavedTrajectory[]>([]);
@@ -70,7 +73,24 @@ export const TrajectoryForm = () => {
                     placeholder="Start Y, y0"
                     onChange={handleChange}
                 />
-
+                <input
+                    type="number"
+                    name="z0"
+                    placeholder="Start Z, z0"
+                    onChange={handleChange}
+                />
+                <input
+                    type="number"
+                    name="m"
+                    placeholder="Mass, m"
+                    onChange={handleChange}
+                />
+                <input
+                    type="number"
+                    name="k"
+                    placeholder="Damping coefficient, k"
+                    onChange={handleChange}
+                />
                 <input
                     type="number"
                     name="v0"
@@ -79,14 +99,14 @@ export const TrajectoryForm = () => {
                 />
                 <input
                     type="number"
-                    name="angle"
-                    placeholder="Launch Angle, θ"
+                    name="theta"
+                    placeholder="Launch angle θ (degrees)"
                     onChange={handleChange}
                 />
                 <input
                     type="number"
-                    name="a"
-                    placeholder="Initial acceleration, a"
+                    name="phi"
+                    placeholder="Azimuthal angle φ (degrees)"
                     onChange={handleChange}
                 />
 
@@ -97,8 +117,10 @@ export const TrajectoryForm = () => {
                     {trajectories.map((t) => (
                         <div key={t.id}>
                             <span>
-                                x: {t.params.x0} y: {t.params.y0} v0:{" "}
-                                {t.params.v0}, angle: {t.params.angle}
+                                x: {t.params.x0} y: {t.params.y0} z:{" "}
+                                {t.params.z0}, v0: {t.params.v0}, θ:{" "}
+                                {t.params.z0}, v0: {t.params.v0}, θ:{" "}
+                                {t.params.theta}°, φ: {t.params.phi}°
                             </span>
                             <button onClick={() => handleDelete(t.id)}>
                                 X

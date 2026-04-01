@@ -6,9 +6,12 @@ import type { Point } from "../../types/Trajectory";
 export interface TrajectoryParams {
     x0: number;
     y0: number;
+    z0: number;
+    m: number;
     v0: number;
-    angle: number;
-    a: number;
+    theta: number;
+    phi: number;
+    k: number;
 }
 
 export interface TrajectoryProps extends TrajectoryParams {
@@ -21,24 +24,48 @@ export const Trajectory = ({ onPointsUpdate, ...params }: TrajectoryProps) => {
     const fullPoints = useMemo(() => {
         const pts: Point[] = [];
 
-        const angleRad = (params.angle * Math.PI) / 180;
+        const thetaRad = (params.theta * Math.PI) / 180;
+        const phiRad = (params.phi * Math.PI) / 180;
+
+        const vx = params.v0 * Math.cos(thetaRad) * Math.cos(phiRad);
+        const vz = params.v0 * Math.cos(thetaRad) * Math.sin(phiRad);
+        const vy = params.v0 * Math.sin(thetaRad);
 
         for (let t = 0; t <= 20; t += 0.1) {
             const x =
                 params.x0 +
-                params.v0 * Math.cos(angleRad) * t +
-                0.5 * params.a * t * t;
+                (params.m / params.k) *
+                    vx *
+                    (1 - Math.exp((-params.k * t) / params.m));
+
             const y =
                 params.y0 +
-                params.v0 * Math.sin(angleRad) * t -
-                0.5 * 9.8 * t * t;
+                (params.m / params.k) *
+                    (vy + (params.m * 9.8) / params.k) *
+                    (1 - Math.exp((-params.k * t) / params.m)) -
+                (params.m * 9.8 * t) / params.k;
 
-            pts.push({ x, y, t });
+            const z =
+                params.z0 +
+                (params.m / params.k) *
+                    vz *
+                    (1 - Math.exp((-params.k * t) / params.m));
+
+            pts.push({ x, y, z, t });
             if (y < 0) break;
         }
 
         return pts;
-    }, [params.x0, params.y0, params.v0, params.angle, params.a]);
+    }, [
+        params.x0,
+        params.y0,
+        params.z0,
+        params.v0,
+        params.theta,
+        params.phi,
+        params.k,
+        params.m,
+    ]);
 
     useFrame(() => {
         setVisibleCount((prev) => {
@@ -54,7 +81,7 @@ export const Trajectory = ({ onPointsUpdate, ...params }: TrajectoryProps) => {
     const visiblePoints = fullPoints.slice(0, visibleCount);
 
     const visibleLinePoints = visiblePoints.map(
-        (p) => [p.x, p.y, 0] as [number, number, number],
+        (p) => [p.x, p.y, p.z] as [number, number, number],
     );
 
     return (
